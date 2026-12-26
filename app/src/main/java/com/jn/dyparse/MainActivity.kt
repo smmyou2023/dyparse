@@ -3,6 +3,7 @@ package com.jn.dyparse
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -821,7 +822,10 @@ fun VideoPlayer(
 
     AndroidView(
         factory = { ctx ->
-            PlayerView(ctx).apply {
+            // 使用 TextureView 渲染（view_video_player.xml 中 surface_type=texture_view），
+            // 避免部分 Android 12 机型在 Compose Pager 切换页面时因 SurfaceView
+            // 异步位置更新触发 libgui/SurfaceComposerClient 的 SIGSEGV 闪退。
+            (LayoutInflater.from(ctx).inflate(R.layout.view_video_player, null) as PlayerView).apply {
                 player = exoPlayer
                 useController = true
                 controllerAutoShow = false
