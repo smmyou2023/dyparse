@@ -547,12 +547,6 @@ fun ParserUI(viewModel: ParserViewModel) {
                         modifier = Modifier.padding(18.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = "视频/图集解析器",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Spacer(modifier = Modifier.height(14.dp))
                         MiuixTextField(
                             value = text,
                             onValueChange = { text = it },

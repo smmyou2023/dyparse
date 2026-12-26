@@ -59,8 +59,8 @@ android {
         applicationId = "com.jn.dyparse.mod"
         minSdk = 24
         targetSdk = 34
-        versionCode = 46
-        versionName = "4.2-mod4"
+        versionCode = 47
+        versionName = "4.2-mod5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
