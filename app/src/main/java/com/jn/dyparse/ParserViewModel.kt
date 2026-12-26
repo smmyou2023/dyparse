@@ -275,11 +275,18 @@ class ParserViewModel(application: Application) : AndroidViewModel(application) 
                         duration = duration,
                         lastPlayUrlUpdateTime = System.currentTimeMillis() / 1000
                     )
-                    saveParseResult(result)
                 }
 
+                // 先展示解析结果：历史库落库（删旧、写入、裁剪、重读列表）放到后台协程，
+                // 不再让用户等完写库才看到结果
                 if (requestToken == parseRequestToken) {
                     _parseResult.value = result
+                }
+                if (result is ParseResult.Success) {
+                    val saved = result
+                    viewModelScope.launch(Dispatchers.IO) {
+                        runCatching { saveParseResult(saved) }
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -893,11 +900,13 @@ class ParserViewModel(application: Application) : AndroidViewModel(application) 
         context: Context,
         request: DouyinDownloadRequest
     ): Pair<Boolean, SaveSizeProbe?> {
-        val probe = probeDownloadSize(request)
+        // 未开启大小上限时不必先探测（原实现无论开没开都要先 HEAD/Range 探测，
+        // 最坏会白等 1.5~3 秒才开始下载）
         val limitMb = SaveSizePreferences.getLimitMb(context)
         if (limitMb <= 0) {
-            return true to probe
+            return true to null
         }
+        val probe = probeDownloadSize(request)
 
         val totalBytes = probe?.totalBytes ?: return true to probe
         val limitBytes = limitMb.toLong() * 1024L * 1024L

@@ -149,14 +149,9 @@ object SecurityGuard {
             return "debugger"
         }
 
-        if (hasManualProxy()) {
-            return "proxy"
-        }
-
-        if (hasVpn(context)) {
-            return "vpn"
-        }
-
+        // 说明：原版会因系统代理 / VPN 直接判为异常环境并提示“服务不可用”。
+        // dyparse 只通过自建服务端解析，开 VPN 访问局域网/服务器是正常使用场景，
+        // 因此这里不再把 VPN / 代理作为拦截条件（相关信号仍保留给 SecurityReporter 上报）。
         if (hasSuspiciousClass()) {
             return "hook_class"
         }
