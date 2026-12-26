@@ -166,12 +166,6 @@ fun BatchParsePage(viewModel: ParserViewModel = viewModel()) {
                 .fillMaxSize()
                 .padding(16.dp)
         ) {
-            Text(
-                text = "\u4f5c\u8005\u4e3b\u9875\u6279\u91cf\u89e3\u6790",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold
-            )
-            Spacer(modifier = Modifier.height(12.dp))
             MiuixSurface(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     MiuixTextField(

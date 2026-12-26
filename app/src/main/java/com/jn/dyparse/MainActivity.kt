@@ -1260,16 +1260,6 @@ fun SettingsScreen(active: Boolean = true) {
             contentPadding = floatingBottomBarContentPadding(top = 16.dp)
         ) {
             item {
-                Text(
-                    text = "设置",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                )
-                Spacer(modifier = Modifier.height(24.dp))
-            }
-
-            item {
                 SectionTitle("通用", modifier = Modifier.padding(horizontal = 16.dp))
             }
             item {
