@@ -59,8 +59,8 @@ android {
         applicationId = "com.jn.dyparse.mod"
         minSdk = 24
         targetSdk = 34
-        versionCode = 43
-        versionName = "4.2-mod1"
+        versionCode = 44
+        versionName = "4.2-mod2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -109,7 +109,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
+            // 有发布密钥时就地签名；没有则保持未签名，由 CI 产物下载后在本地用自备密钥签名
+            signingConfig = if (signingProperty("RELEASE_STORE_FILE") != null) {
+                signingConfigs.getByName("release")
+            } else {
+                null
+            }
         }
     }
     compileOptions {
