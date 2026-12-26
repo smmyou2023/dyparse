@@ -863,6 +863,9 @@ fun SettingsScreen(active: Boolean = true) {
     var showSaveSizeLimitDialog by rememberSaveable { mutableStateOf(false) }
     var showServerConfigDialog by rememberSaveable { mutableStateOf(false) }
     var serverConfigSummary by rememberSaveable { mutableStateOf(describeServerConfig()) }
+    // 「服务端状态」一键检测：显示服务端是否在线、是否已配置抖音 Cookie
+    var isCheckingServer by rememberSaveable { mutableStateOf(false) }
+    var serverStatusReport by remember { mutableStateOf<String?>(null) }
     var videoSizeLimitMb by rememberSaveable {
         mutableStateOf(SaveSizePreferences.getLimitMb(appContext))
     }
@@ -1235,6 +1238,24 @@ fun SettingsScreen(active: Boolean = true) {
         )
     }
 
+    if (serverStatusReport != null) {
+        MiuixAlertDialog(
+            onDismissRequest = { serverStatusReport = null },
+            title = { Text("服务端状态") },
+            text = {
+                Text(
+                    text = serverStatusReport ?: "",
+                    modifier = Modifier.verticalScroll(rememberScrollState())
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { serverStatusReport = null }) {
+                    Text("关闭")
+                }
+            }
+        )
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -1287,6 +1308,25 @@ fun SettingsScreen(active: Boolean = true) {
                     title = "服务器配置",
                     subtitle = serverConfigSummary,
                     onClick = { showServerConfigDialog = true }
+                )
+            }
+            item {
+                SettingsItem(
+                    icon = Icons.Outlined.Cloud,
+                    title = "服务端状态",
+                    subtitle = if (isCheckingServer) "检测中…" else "检查服务端是否在线、Cookie 是否已配置",
+                    enabled = !isCheckingServer,
+                    onClick = {
+                        scope.launch {
+                            isCheckingServer = true
+                            try {
+                                val cfg = ServerConfigStore.getConfig()
+                                serverStatusReport = ServerApiClient.testConnection(cfg.apiBase, cfg.token, cfg.hmacKey)
+                            } finally {
+                                isCheckingServer = false
+                            }
+                        }
+                    }
                 )
             }
 

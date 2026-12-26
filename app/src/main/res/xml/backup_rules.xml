@@ -4,10 +4,13 @@
 
    安全说明：App 会把抖音登录 Cookie 保存在 SharedPreferences 里，
    若参与系统云备份，等同于把账号凭据上传到云端。这里显式排除这些文件。
+   另外服务器配置（API Token / HMAC 密钥）同样属于凭据，一并排除。
 -->
 <full-backup-content>
     <!-- 抖音登录 Cookie 与画质偏好 -->
     <exclude domain="sharedpref" path="dyparse_auth.xml" />
     <!-- 匿名会话 Cookie -->
     <exclude domain="sharedpref" path="dyparse_anon_session.xml" />
+    <!-- 服务器地址、API Token、HMAC 密钥 -->
+    <exclude domain="sharedpref" path="dyparse_server_config.xml" />
 </full-backup-content>

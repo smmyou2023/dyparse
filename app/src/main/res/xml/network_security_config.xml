@@ -1,9 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+  网络安全配置：
+  - 全局默认禁止明文 HTTP（Token / HMAC / 解析结果不再裸奔）；
+  - 仅对自建服务的局域网地址、以及模拟器/本机调试地址放行明文 HTTP。
+
+  注意：局域网 IP 需与电脑实际地址一致（当前为 192.168.50.103）。
+  若电脑局域网 IP 变了，要么给电脑设置固定 IP（路由器 DHCP 保留），
+  要么同步修改下面的 <domain> 并重新构建。
+-->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true">
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
 
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 自建服务端：电脑局域网地址 -->
+        <domain includeSubdomains="false">192.168.50.103</domain>
+        <!-- 本机与安卓模拟器调试用 -->
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
 </network-security-config>

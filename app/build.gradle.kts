@@ -55,11 +55,12 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.jn.dyparse"
+        // 改用独立包名：可与官方 v4.2 共存安装（签名不同也不会冲突），方便对比和回退
+        applicationId = "com.jn.dyparse.mod"
         minSdk = 24
         targetSdk = 34
-        versionCode = 42
-        versionName = "4.2"
+        versionCode = 43
+        versionName = "4.2-mod1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
